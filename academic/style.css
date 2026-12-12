@@ -56,6 +56,7 @@ h1 [lang=zh-CN]{font-size:.47em;letter-spacing:.06em;font-weight:500;color:#3b53
   margin-right:.26em;background:no-repeat left center/auto 100%}
 .brand.fudan::before{background-image:url("fudan.png")}
 .brand.xjtu::before{background-image:url("xjtu.png")}
+.brand.istbi::before{background-image:url("istbi.png")}
 .brand.huashan::before{background-image:url("huashan.png");background-position:27.78% center;width:1.1em;height:1.29em}
 .brand.lynion::before{background-image:url("lynion.png");background-position:10.28% center;background-size:auto 128%}
 .zh .brand:not(.fudan)::before{margin-left:.18em}
