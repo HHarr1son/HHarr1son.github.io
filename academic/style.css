@@ -79,7 +79,10 @@ html[lang=zh-CN] h2{font-size:30px;letter-spacing:.025em}
 .papers{margin-top:3px}
 .paper{padding:28px 0}
 .paper:not(:last-child){border-bottom:1px solid #e6ecf2}
-.js [data-view=selected] .paper:not(.selected),[data-view=all] .thumb{display:none}
+.preprints{padding-top:32px}
+.preprints .paper{padding-bottom:0}
+.preprints .venue>span{color:#176356;background:#e8f5f1}
+.js [data-view=selected] .preprints,.js [data-view=selected] .paper:not(.selected),[data-view=all] .thumb{display:none}
 [data-view=selected] .selected{display:grid;grid-template-columns:24% 1fr;align-items:center;gap:3.7%}
 .thumb{position:relative;display:grid;align-items:center;background:#fff;border:1px solid var(--rule);padding:8px;border-radius:8px;cursor:zoom-in;aspect-ratio:1.53;transition:border-color .16s}
 .thumb img{width:100%;max-height:175px;height:100%;object-fit:contain;min-height:0}
@@ -87,7 +90,7 @@ html[lang=zh-CN] h2{font-size:30px;letter-spacing:.025em}
 .thumb:hover,.thumb:focus-visible{border-color:#8faccc}
 .thumb:hover .icon,.thumb:focus-visible .icon{opacity:1}
 .venue{display:flex;align-items:center;gap:10px;font-weight:650;font-size:13px;line-height:1.6;color:var(--blue)}
-.venue span{padding:2px 9px;background:#ecf3fc;border-radius:4px;letter-spacing:.005em}
+.venue>span{padding:2px 9px;background:#ecf3fc;border-radius:4px;letter-spacing:.005em}
 .venue time{color:var(--soft);font-weight:540}
 .paper h3{color:var(--ink);font-size:19.5px;font-weight:640;line-height:1.38;letter-spacing:-.018em;margin-top:8px;text-wrap:pretty}
 .paper h3 a{color:#103c75}
@@ -112,7 +115,6 @@ html[lang=zh-CN] h2{font-size:30px;letter-spacing:.025em}
 .journals{grid-template-columns: .86fr 1.14fr}
 .journals li{position:relative;padding-left:15px}
 .journals li::before{content:"";position:absolute;top:.67em;left:0;border-radius:50%;width:5px;height:5px;background:#6590bf}
-.journals span{color:var(--soft);font-size:.93em}
 #service dt{color:var(--ink);font-size:15px;font-weight:600}
 footer{padding:28px 0 42px;color:var(--soft);font-size:13px}
 footer a .icon{width:15px;height:15px}

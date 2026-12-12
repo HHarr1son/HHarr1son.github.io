@@ -73,7 +73,13 @@
   window.addEventListener('hashchange', updateNav);
   window.addEventListener('load', updateNav);
 
+  // Preserve the curated sequence in Selected and use publication order in All.
+  const curated = Array.from(listing.children);
+  const chronological = [...curated].sort((a,b) => Number(a.dataset.order) - Number(b.dataset.order));
   function showPapers(view) {
+    if (view !== listing.dataset.view) {
+      listing.replaceChildren(...(view === 'all' ? chronological : curated));
+    }
     listing.dataset.view = view;
     filters.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.filter === view)));
     more.hidden = view === 'all';
