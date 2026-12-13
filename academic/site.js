@@ -13,7 +13,6 @@
   const more = $('#more-papers');
   const filters = $$('[data-filter]');
   const dialog = $('dialog');
-  const figure = $('#figure');
   const copy = $('#copy-cite');
   const cite = $('pre code');
   const label = $('#copy-cite span');
@@ -24,9 +23,6 @@
     nav.setAttribute('aria-label', toChinese ? '站内导航' : 'Sections');
     $('#dismiss').setAttribute('aria-label', toChinese ? '关闭' : 'Close');
     $('.filter').setAttribute('aria-label', toChinese ? '论文筛选' : 'Publications');
-    $$('.thumb').forEach(a => {
-      a.setAttribute('aria-label', (toChinese ? '放大论文插图 · ' : 'Enlarge figure · ') + a.closest('article').querySelector('h3').textContent);
-    });
     updateNav();
   }
   function closeMenu() {
@@ -93,22 +89,10 @@
   });
 
   listing.addEventListener('click', e => {
-    const target = e.target.closest('.thumb, .bib');
-    if (!target || !dialog.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    const card = target.closest('article');
-    const imageMode = target.matches('.thumb');
-    dialog.classList.toggle('show-figure', imageMode);
-    figure.hidden = !imageMode;
-    $('pre').hidden = copy.hidden = imageMode;
-    $('#dialog-title').textContent = imageMode ? card.querySelector('h3').textContent : 'BibTeX';
-    if(imageMode) {
-      figure.src = target.href;
-      figure.alt = target.querySelector('img').alt;
-    } else {
-      cite.textContent = card.querySelector('template').content.textContent;
-      label.textContent = chinese() ? '复制 BibTeX' : 'Copy BibTeX';
-    }
+    const target = e.target.closest('.bib');
+    if (!target || !dialog.showModal) return;
+    cite.textContent = target.closest('article').querySelector('template').content.textContent;
+    label.textContent = chinese() ? '复制 BibTeX' : 'Copy BibTeX';
     dialog.showModal();
     dialog.scrollTop = 0;
   });
