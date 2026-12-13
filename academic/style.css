@@ -80,7 +80,7 @@ html:not(.js) #show-3d{display:none}
 #show-3d:disabled .portrait-cta{opacity:.78}
 #model-status{padding:8px 0 0;text-align:center;color:var(--soft);font-size:13px}
 #model-panel{width:min(100%,306px);overflow:hidden;isolation:isolate}
-.model-stage{position:relative;width:100%;aspect-ratio:4/5;background:radial-gradient(ellipse at 35% 35%,#bfcbb2 0%,#acbaa1 49%,#96a88b 110%)}
+.model-stage{position:relative;width:100%;aspect-ratio:4/5;background:radial-gradient(ellipse at center,#adb89d,#9eac92)}
 #avatar-canvas{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #avatar-canvas.dragging{cursor:grabbing}
 #avatar-canvas:focus-visible{outline:3px solid #477eb5;outline-offset:-3px}

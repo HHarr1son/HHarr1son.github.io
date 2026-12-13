@@ -63,7 +63,7 @@
     if (!active || !renderer) return;
     const box = canvas.getBoundingClientRect();
     if (!box.width || !box.height) return;
-    const density = Math.min(2,Math.max(1.35,devicePixelRatio||1),960/box.height);
+    const density = Math.min(2,Math.max(1.75,devicePixelRatio||1),960/box.height);
     renderer.setSize(Math.round(box.width*density),Math.round(box.height*density),false);
     camera.left = -2.38*box.width/box.height;
     camera.right = -camera.left;
@@ -101,8 +101,8 @@
     state.lookX+=((motion?lookX:0)-state.lookX)*ease;
     state.lookY+=((motion?lookY:0)-state.lookY)*ease;
     state.breath=motion ? .78*Math.sin(2.05*seconds):0;
-    state.yaw=motion?state.lookX*.135+.018*Math.sin(1.13*seconds):0;
-    state.nod=motion?-state.lookY*.086+.011*state.breath+.073*state.joy:0;
+    state.yaw=motion?state.lookX*.103+.003*Math.sin(1.13*seconds):0;
+    state.nod=motion?-state.lookY*.067+.004*state.breath+.073*state.joy:0;
     const blinking=ms-nextBlink;
     if (blinking>190) nextBlink=ms+2750+Math.random()*2700;
     state.blink=motion?Math.max(0,1-Math.abs(blinking-91)/87,Math.min(1,(since-148)/110,(783-since)/178)):0;
@@ -147,7 +147,8 @@
       if(!pose){
         await Promise.all([
           script('academic/vendor/three.min.js',()=>!!window.THREE),
-          script('academic/portrait-model.js?v=1',()=>!!window.createShuaiModel)
+          script('academic/portrait-model.js?v=2',()=>!!window.createShuaiModel),
+          script('academic/portrait-atlas.js',()=>!!window.shuaiAtlas).then(()=>window.shuaiAtlas.decode())
         ]);
         const T=window.THREE;
         const options={antialias:true,alpha:true,powerPreference:'low-power'};
@@ -157,7 +158,7 @@
         camera=new T.OrthographicCamera(-1.904,1.904,2.38,-2.38,.1,40);
         camera.position.set(0,-.155,12);camera.lookAt(0,-.155,0);
         scene=new T.Scene();
-        pose=window.createShuaiModel(T,scene);
+        pose=window.createShuaiModel(T,scene,window.shuaiAtlas);
       }
       if(renderer.getContext().isContextLost())throw new Error('Lost context');
       status.hidden=true;photo.hidden=true;panel.hidden=false;
