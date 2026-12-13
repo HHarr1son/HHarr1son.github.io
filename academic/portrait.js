@@ -147,7 +147,7 @@
       if(!pose){
         await Promise.all([
           script('academic/vendor/three.min.js',()=>!!window.THREE),
-          script('academic/portrait-model.js?v=3',()=>!!window.createShuaiModel),
+          script('academic/portrait-model.js?v=4',()=>!!window.createShuaiModel),
           script('academic/portrait-atlas.js',()=>!!window.shuaiAtlas).then(()=>window.shuaiAtlas.decode())
         ]);
         const T=window.THREE;

@@ -167,44 +167,36 @@ window.createShuaiModel = function (T, scene, atlas) {
       vec3 C=mix(vec3(1.,.842,.691),vec3(.975,.612,.477),cheek*.66);
       return C*(1.-.145*smoothstep(385.,451.,y));
     }
-    // Reconstruct a short strip of smooth skin from its two unmarked ends.
-    // This runs in each calibrated skin UV set before cross-view blending.
-    vec3 evenSkin(vec3 color,vec2 texel,vec2 spot,float width){
-      vec2 v=texel-spot;
-      float dist=length(v);
-      if(dist>width+7.)return color;
-      float d=width+2.4;
-      vec2 uv=vec2(1199.,1312.);
-      vec3 lo=texture2D(atlas,vec2(spot.x-d,texel.y)/uv,-12.).rgb;
-      vec3 hi=texture2D(atlas,vec2(spot.x+d,texel.y)/uv,-12.).rgb;
-      vec3 base=mix(lo,hi,sat(.5+.5*v.x/d));
-      return mix(base,color,smoothstep(width,width+1.8,dist));
+    // Evaluate a local albedo gradient in the skin's own coordinates.
+    // The slopes follow the unobstructed skin around each area. No extra
+    // texture taps: even a tiny, foreshortened cheek stays stable at low LOD.
+    vec3 evenSkin(vec3 c,vec2 uv,vec2 ctr,vec2 radius,vec3 base,vec2 slopes){
+      vec2 p=uv-ctr;
+      float k=smoothstep(.63,1.,length(p/radius));
+      vec3 tone=base+vec3(.34,.90,1.)*dot(p,slopes);
+      return mix(tone/255.,c,k);
     }
     vec3 skinDetail(vec3 c,vec2 a){
       vec2 uv=a+vec2(326.,0.);
-      if(a.y<215.){
-        c=evenSkin(c,uv,vec2(296.52,188.09),3.6);
-        c=evenSkin(c,uv,vec2(325.63,198.28),4.6);
-      }else if(a.y>320. && a.x>29.){
-        c=evenSkin(c,uv,vec2(366.89,378.42),3.6);
-        c=evenSkin(c,uv,vec2(391.74,364.78),3.1);
-        c=evenSkin(c,uv,vec2(419.03,332.07),2.9);
-        c=evenSkin(c,uv,vec2(434.03,342.19),3.2);
-      }
+      c=evenSkin(c,uv,vec2(296.52,188.09),vec2(14.,9.),vec3(248.,212.,181.),vec2(.14,.31));
+      c=evenSkin(c,uv,vec2(325.63,198.28),vec2(16.,10.),vec3(249.,212.,182.),vec2(-.12,.17));
+      c=evenSkin(c,uv,vec2(366.89,378.42),vec2(11.,8.),vec3(244.,201.,166.),vec2(-.36,-.64));
+      c=evenSkin(c,uv,vec2(391.74,364.78),vec2(8.,7.),vec3(249.,194.,162.),vec2(-.71,-.09));
+      c=evenSkin(c,uv,vec2(419.03,332.07),vec2(5.5),vec3(246.,191.,161.),vec2(-.42,-1.26));
+      c=evenSkin(c,uv,vec2(434.03,342.19),vec2(6.),vec3(246.,191.,161.),vec2(1.37,-.23));
       return c;
     }
     vec3 templeDetail(vec3 c,vec3 pos){
       if(pos.x>0.){
         vec2 uv=vec2(leftU(pos),pos.y);
-        c=evenSkin(c,uv,vec2(765.60,202.65),3.3);
-        c=evenSkin(c,uv,vec2(755.86,378.11),3.2);
-        c=evenSkin(c,uv,vec2(811.12,337.40),3.1);
-        c=evenSkin(c,uv,vec2(799.45,342.45),3.1);
+        c=evenSkin(c,uv,vec2(765.60,202.65),vec2(7.),vec3(243.,210.,183.),vec2(.15,.03));
+        c=evenSkin(c,uv,vec2(755.86,378.11),vec2(6.),vec3(244.,204.,173.),vec2(-.22,-.48));
+        c=evenSkin(c,uv,vec2(811.12,337.40),vec2(6.),vec3(248.,193.,163.),vec2(1.04,.14));
+        c=evenSkin(c,uv,vec2(799.45,342.45),vec2(5.),vec3(246.,182.,150.),vec2(1.26,-.72));
       }else{
         vec2 uv=vec2(rightU(pos),pos.y+646.);
-        c=evenSkin(c,uv,vec2(1030.66,840.34),3.1);
-        float fade=smoothstep(2.6,4.2,length(uv-vec2(1039.6,851.6)));
-        c=mix(ref(1035.,uv.y),c,fade);
+        c=evenSkin(c,uv,vec2(1030.66,840.34),vec2(6.),vec3(238.,201.,171.),vec2(.03,.85));
+        c=evenSkin(c,uv,vec2(1039.6,851.6),vec2(5.),vec3(240.,203.,175.),vec2(.05,.12));
       }
       return c;
     }
